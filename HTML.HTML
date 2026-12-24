@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miami-Dade PROS — Interview Trainer</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #facc15;
+      --special: #a855f7;
+      --fluency: #0d9488;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand { font-size: 1.15rem; font-weight: 700; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover, select:hover { border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #38bdf8; }
+    button.success { background: #15803d; border-color: #4ade80; }
+    button.special { background: #6b21a8; border-color: #c084fc; }
+    button.fluency { background: #0f766e; border-color: #2dd4bf; }
+    button.active { outline: 2px solid var(--warn); }
+
+    main {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 18px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .job-duties {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-duties-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .job-duties-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .job-duties p {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+
+    .progress {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .progress.is-special {
+      color: #d8b4fe;
+    }
+
+    .progress.is-fluency {
+      color: #5eead4;
+    }
+
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .stage.is-special {
+      border-color: rgba(192, 132, 252, 0.6);
+    }
+
+    .stage.is-fluency {
+      border-color: rgba(45, 212, 191, 0.6);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .badge.is-special {
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border-color: rgba(192, 132, 252, 0.55);
+    }
+
+    .badge.is-fluency {
+      background: rgba(13, 148, 136, 0.22);
+      color: #99f6e4;
+      border-color: rgba(45, 212, 191, 0.55);
+    }
+
+    .question-en {
+      font-size: clamp(1.75rem, 3.5vw, 2.55rem);
+      line-height: 1.25;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .answer-en {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      line-height: 1.52;
+      margin: 0;
+      color: #f1f5f9;
+    }
+
+    .translation-box {
+      background: var(--card-2);
+      border-left: 4px solid var(--accent-2);
+      padding: 16px 18px;
+      border-radius: 12px;
+      font-size: 1.22rem;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    .kw {
+      color: var(--warn);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      cursor: help;
+      font-weight: 700;
+    }
+
+    .kw:hover::after, .kw:focus::after {
+      content: attr(data-def);
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: #020617;
+      color: #fef08a;
+      border: 1px solid var(--warn);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      max-width: min(92vw, 720px);
+      z-index: 999;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      white-space: normal;
+    }
+
+    .mic-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mic-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .score {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .transcript {
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 62px;
+      font-size: 1.18rem;
+      color: var(--text);
+    }
+
+    .feedback {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    /* Modo Lectura: oración por oración, subida limpia y desvanecimiento de atrás hacia adelante */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      background: #020617;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reader-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .speed-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 2px;
+    }
+
+    .speed-btn {
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+    }
+
+    .reader-stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    }
+
+    .reader-sentence-card {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      transform: translate3d(0, 72px, 0);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      will-change: transform, opacity;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .reader-sentence-card.is-active {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    .reader-sentence-card.is-exiting {
+      transform: translate3d(0, -88px, 0);
+      opacity: 0;
+    }
+
+    .reader-meta {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .reader-meta.is-question {
+      color: var(--warn);
+    }
+
+    .reader-sentence-en {
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.42;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .reader-sentence-es {
+      margin: 20px auto 0;
+      max-width: 780px;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="uiTitle">PROS Purchasing Specialist (ID 102190) — Trainer</div>
+    <div class="toolbar">
+      <button id="specialModeBtn" class="special">Entrenamiento Especial (1–17)</button>
+      <button id="fluencyModeBtn" class="fluency">Kit de Fluidez (1–30)</button>
+      <select id="jumpSelect" aria-label="Jump to question"></select>
+      <button id="startFirstBtn">Iniciar desde la 1</button>
+      <button id="toggleLangBtn">ES / EN</button>
+      <button id="toggleEsTextBtn" class="active">Ocultar español: NO</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="job-duties" id="jobDutiesSection">
+      <div class="job-duties-header">
+        <span class="job-duties-title" id="jobDutiesTitle">Funciones principales del puesto (Kendall Warehouse — PROS)</span>
+        <button id="toggleDutiesBtn">Ocultar tareas</button>
+      </div>
+      <p id="jobDutiesText">
+        Esta posición se encarga de procesar solicitudes de compra y requisiciones para parques, instalaciones y operaciones del Condado, verificar presupuestos y contratos vigentes, solicitar cotizaciones competitivas, emitir y dar seguimiento a órdenes de compra, conciliar facturas con entregas y mantener registros precisos de cumplimiento y trazabilidad documental.
+      </p>
+    </section>
+
+    <div class="controls-row">
+      <div class="toolbar">
+        <button id="autoPlayBtn" class="primary">Auto continuo (No parar)</button>
+        <button id="readingModeBtn">Modo Lectura</button>
+        <button id="playCurrentBtn" class="success">Leer actual</button>
+        <button id="muteVoiceBtn">Callar voz</button>
+        <button id="prevBtn">Anterior</button>
+        <button id="nextBtn">Siguiente (1 a 1)</button>
+        <button id="stopBtn">Apagar app / Detener</button>
+      </div>
+      <div class="progress" id="progressLabel">Pregunta 1 / 26</div>
+    </div>
+
+    <section class="stage" id="mainStage" aria-live="polite">
+      <div class="meta-row">
+        <span class="badge" id="categoryBadge">Universal</span>
+        <span id="castLabel">Voice: --</span>
+      </div>
+      <h1 class="question-en" id="questionEn"></h1>
+      <p class="answer-en" id="answerEn"></p>
+      <div class="translation-box" id="translationBox"></div>
+    </section>
+
+    <section class="mic-panel">
+      <div class="mic-header">
+        <div class="toolbar">
+          <button id="micBtn">Micrófono (Evaluar inglés)</button>
+          <button id="clearMicBtn">Limpiar</button>
+        </div>
+        <div class="score" id="scoreLabel">Calificación: --</div>
+      </div>
+      <div class="transcript" id="transcriptBox">...</div>
+      <div class="feedback" id="feedbackBox"></div>
+    </section>
+  </main>
+
+  <!-- Modo Lectura: oración por oración, subida limpia y desvanecimiento -->
+  <div class="reader-overlay hidden" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Modo Lectura">
+    <div class="reader-bar">
+      <div class="toolbar">
+        <button id="readerToggleVoiceBtn" class="active">Voz: ON</button>
+        <button id="readerPauseScrollBtn">Pausar</button>
+        <button id="readerHideEsBtn">Ocultar ES debajo: NO</button>
+
+        <div class="speed-group" aria-label="Velocidad de voz">
+          <span class="speed-label">Voz:</span>
+          <button class="speed-btn" data-voice-rate="0.72">Lenta</button>
+          <button class="speed-btn active" data-voice-rate="0.85">Normal</button>
+          <button class="speed-btn" data-voice-rate="1.05">Rápida</button>
+        </div>
+
+        <div class="speed-group" aria-label="Ritmo de salida">
+          <span class="speed-label">Ritmo:</span>
+          <button class="speed-btn" data-pace-factor="1.2">Pausado</button>
+          <button class="speed-btn active" data-pace-factor="1.0">Igual a voz</button>
+          <button class="speed-btn" data-pace-factor="0.82">Ágil</button>
+        </div>
+      </div>
+      <button id="closeReaderBtn" class="primary">Salir de Modo Lectura</button>
+    </div>
+
+    <div class="reader-stage" id="readerStage">
+      <div class="reader-sentence-card" id="readerCard">
+        <div class="reader-meta" id="readerMeta">Q1 · Question</div>
+        <p class="reader-sentence-en" id="readerSentenceEn"></p>
+        <p class="reader-sentence-es" id="readerSentenceEs"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const JOB_DUTIES = {
+      es: "Esta posición se encarga de procesar solicitudes de compra y requisiciones para parques, instalaciones y operaciones del Condado, verificar presupuestos y contratos vigentes, solicitar cotizaciones competitivas, emitir y dar seguimiento a órdenes de compra, conciliar facturas con entregas y mantener registros precisos de cumplimiento y trazabilidad documental.",
+      en: "This role processes purchase requests and requisitions for County parks, facilities, and operations, verifies budgets and active contracts, solicits competitive quotes, issues and tracks purchase orders, reconciles invoices against deliveries, and maintains accurate compliance and audit-trail records."
+    };
+
+    const GLOSSARY = {
+      "MBA": "MBA — Maestría en Administración de Empresas.",
+      "compliance": "Compliance — Cumplimiento normativo y legal.",
+      "operations": "Operations — Operaciones diarias.",
+      "OSHA 30": "OSHA 30 — Capacitación en seguridad laboral de 30 horas.",
+      "FEMA": "FEMA — Agencia Federal para el Manejo de Emergencias.",
+      "budgeting": "Budgeting — Control y planificación presupuestaria.",
+      "Excel": "Excel — Hojas de cálculo para seguimiento y control.",
+      "Excel tracker": "Excel tracker — Hoja de seguimiento en Excel.",
+      "Excel trackers": "Excel trackers — Hojas de seguimiento en Excel.",
+      "purchase orders": "Purchase orders — Órdenes de compra.",
+      "invoices": "Invoices — Facturas.",
+      "leadership": "Leadership — Liderazgo y guía de equipo.",
+      "requisition": "Requisition — Solicitud formal de compra.",
+      "three quotes": "Three quotes — Tres cotizaciones competitivas.",
+      "three quick quotes": "Three quick quotes — Tres cotizaciones rápidas.",
+      "INFORMS": "INFORMS — Sistema financiero y de compras del Condado.",
+      "Senior Buyer": "Senior Buyer — Comprador sénior.",
+      "Conflict of Interest": "Conflict of Interest — Conflicto de intereses.",
+      "Ethics": "Ethics — Ética profesional.",
+      "fair competition": "Fair competition — Competencia justa.",
+      "audit trail": "Audit trail — Trazabilidad documental.",
+      "SOPs": "SOPs — Procedimientos operativos estándar.",
+      "reconciled invoices": "Reconciled invoices — Facturas conciliadas.",
+      "TSA rules": "TSA rules — Normas de seguridad de la TSA.",
+      "zero audit errors": "Zero audit errors — Cero errores de revisión.",
+      "County policy": "County policy — Política del Condado.",
+      "active County contract": "Active County contract — Contrato vigente del Condado.",
+      "County contracts": "County contracts — Contratos vigentes del Condado.",
+      "past orders": "Past orders — Órdenes anteriores.",
+      "written record": "Written record — Registro por escrito.",
+      "follow up": "Follow up — Seguimiento.",
+      "corrective action": "Corrective action — Acción correctiva.",
+      "parts inventory": "Parts inventory — Inventario de piezas.",
+      "digital tracking": "Digital tracking — Seguimiento digital.",
+      "zero shortages": "Zero shortages — Cero faltantes.",
+      "deadlines": "Deadlines — Fechas límite.",
+      "prioritization": "Prioritization — Priorización.",
+      "attention to detail": "Attention to detail — Atención al detalle.",
+      "zero errors": "Zero errors — Cero errores.",
+      "discipline": "Discipline — Disciplina.",
+      "double-checking": "Double-checking — Doble verificación.",
+      "real results": "Real results — Resultados reales.",
+      "stay calm": "Stay calm — Mantener la calma.",
+      "prioritize": "Prioritize — Priorizar.",
+      "step by step": "Step by step — Paso a paso.",
+      "listen carefully": "Listen carefully — Escuchar con atención.",
+      "respect": "Respect — Respeto.",
+      "common goal": "Common goal — Objetivo común.",
+      "honest": "Honest — Honesto.",
+      "learn fast": "Learn fast — Aprender rápido.",
+      "transferable skills": "Transferable skills — Habilidades transferibles.",
+      "cost control": "Cost control — Control de costos."
+    };
+
+    const GENERAL_QA_DATA = [
+      { cat: "Universal", qEn: "Tell Me About Yourself.", qEs: "Cuéntame sobre ti.", aEn: "Good morning, and thank you for the opportunity. I am a dedicated, bilingual professional with experience in solving problems, operations, and compliance. I hold an MBA earned in Miami, Florida, and my Nursing degree as well. Currently, I check federal safety rules in air cargo operations at Miami International Airport. Before that, I managed daily operations, budgeting, and staff. With my OSHA 30, FEMA, and public policy training, I bring to the department strong leadership, teamwork, discipline, and real results.", aEs: "Buenos días y gracias por la oportunidad. Soy un profesional bilingüe con experiencia en resolución de problemas, operaciones y cumplimiento, con MBA y enfermería.", kw: ["MBA", "operations", "compliance", "OSHA 30", "FEMA"] },
+      { cat: "Universal", qEn: "Why do you want to work for Miami-Dade County?", qEs: "Por qué quieres trabajar para el Condado?", aEn: "I really care about serving our local community and building a steady, long-term career. Having earned my MBA here and worked in air cargo, I see how vital County services are every day, and I can help deliver solid results.", aEs: "Me importa servir a nuestra comunidad y construir una carrera estable; con mi MBA y experiencia en carga, puedo aportar resultados sólidos.", kw: ["MBA", "operations", "budgeting"] },
+      { cat: "STAR", qEn: "Problem solving under pressure.", qEs: "Resolver problemas bajo presión.", aEn: "During a busy shift at the airport, I caught a manifest error right before loading. I paused the shipment, checked the rules with my supervisor, fixed the paperwork, and still got the flight out on time.", aEs: "En un turno ocupado detecté un error en el manifiesto antes de cargar, detuve el envío, corregí con mi supervisor y el vuelo salió a tiempo.", kw: ["compliance", "operations"] },
+      { cat: "Finance", qEn: "Budgeting and cost control.", qEs: "Presupuesto y control de costos.", aEn: "In past management roles, I reviewed monthly budgets in Excel every week, matched invoices to purchase orders, and negotiated when rates rose. That kept us on track and prevented unnecessary waste.", aEs: "Revisaba presupuestos en Excel cada semana, cruzaba facturas con órdenes de compra y negociaba tarifas para evitar desperdicio.", kw: ["Excel", "purchase orders", "budgeting"] },
+      { cat: "Leadership", qEn: "Leadership and managing staff.", qEs: "Liderazgo y manejo de personal.", aEn: "I lead by example and keep things respectful. When someone makes a mistake, I listen first, walk through the rule step by step, and set clear daily schedules so the team feels supported.", aEs: "Lidero con el ejemplo; si hay un error, escucho primero, explico la norma paso a paso y organizo turnos claros.", kw: ["leadership", "compliance"] },
+      { cat: "Experience", qEn: "What direct purchasing experience do you have?", qEs: "Qué experiencia directa en compras tienes?", aEn: "I have coordinated suppliers, compared quotes, checked incoming deliveries, and kept spending inside budget with clean documentation.", aEs: "He coordinado proveedores, comparado cotizaciones, verificado entregas y mantenido el gasto dentro del presupuesto.", kw: ["purchase orders", "budgeting"] },
+      { cat: "Process", qEn: "How do you handle a purchase request end to end?", qEs: "Cómo manejas una solicitud de compra?", aEn: "I start by checking the requisition, budget, and timing. Then I look for active contracts, collect three quotes if needed, issue the purchase order, and keep everything archived.", aEs: "Reviso solicitud, presupuesto y plazo; busco contratos activos, pido tres cotizaciones si aplica, emito la orden y archivo.", kw: ["requisition", "three quotes", "purchase orders"] },
+      { cat: "STAR", qEn: "Tell me about catching an invoice mistake.", qEs: "Cuándo detectaste un error en factura?", aEn: "Once I matched a vendor invoice against the purchase order before paying and caught a higher unit price. I flagged it right away and got a corrected bill.", aEs: "Crucé una factura contra la orden antes de pagar, detecté un precio mayor y pedí la corrección.", kw: ["reconciled invoices", "purchase orders", "Excel"] },
+      { cat: "Policy", qEn: "How do you handle an urgent off-policy request?", qEs: "Cómo manejas una compra urgente fuera de norma?", aEn: "I stay calm, explain that we cannot skip policy, and help the team use the fastest lawful route, like an existing contract or emergency rule.", aEs: "Mantengo la calma, explico que no se omite la norma y busco la vía legal más rápida.", kw: ["compliance"] },
+      { cat: "Inventory", qEn: "What warehouse and inventory experience do you have?", qEs: "Qué experiencia en inventario y almacén tienes?", aEn: "Working around cargo and operations taught me to verify incoming items carefully, log counts digitally, and catch shortages early.", aEs: "Verificar entradas con cuidado, registrar existencias en sistema y detectar faltantes a tiempo.", kw: ["operations", "Excel"] },
+      { cat: "Ethics", qEn: "How do you keep quotes fair and transparent?", qEs: "Cómo mantienes cotizaciones justas?", aEn: "Every vendor gets the exact same specs and deadline. I never share competing bids, and I keep a clear audit trail for every decision.", aEs: "Todos reciben las mismas especificaciones y plazos, no comparto ofertas y conservo trazabilidad.", kw: ["three quotes", "audit trail"] },
+      { cat: "STAR", qEn: "How do you juggle multiple deadlines?", qEs: "Cómo manejas varias fechas límite?", aEn: "I organize priorities in one tracker, check in daily with staff and vendors, and adjust early so nothing slips through the cracks.", aEs: "Ordeno prioridades en un registro, hago seguimiento diario y ajusto a tiempo.", kw: ["Excel", "operations"] },
+      { cat: "Vendors", qEn: "How do you handle an unresponsive vendor?", qEs: "Cómo manejas un proveedor lento?", aEn: "I call directly to understand the delay, confirm next steps in writing, and follow up firmly until delivery is back on track.", aEs: "Llamo para entender el retraso, confirmo por escrito y sigo hasta normalizar la entrega.", kw: ["compliance"] },
+      { cat: "Analysis", qEn: "How do you verify a price is fair?", qEs: "Cómo verificas un precio justo?", aEn: "I compare three equal quotes, check prior purchase orders and contracts, and ask for better terms whenever a number looks off.", aEs: "Comparo tres cotizaciones iguales, reviso historial y contratos, y negocio si conviene.", kw: ["three quotes", "purchase orders"] },
+      { cat: "Communication", qEn: "How do you guide staff unfamiliar with rules?", qEs: "Cómo guías a personal sin experiencia en normas?", aEn: "I explain what is missing in plain language, share clear specs, and set realistic timelines so people can comply without frustration.", aEs: "Explico qué falta en palabras simples, comparto especificaciones y fijamos plazos claros.", kw: ["leadership"] },
+      { cat: "Tools", qEn: "What digital tools keep you organized?", qEs: "Qué herramientas digitales usas?", aEn: "I use Excel for tracking and budgets, plus email and PDF logs, and I am ready to pick up INFORMS quickly.", aEs: "Uso Excel para seguimiento y presupuestos, correo y PDF, y aprenderé INFORMS rápido.", kw: ["Excel", "INFORMS"] },
+      { cat: "Growth", qEn: "Where do you see yourself in five years?", qEs: "Dónde te ves en cinco años?", aEn: "I hope to master INFORMS at Kendall Warehouse, earn trust across departments, and grow toward a Senior Buyer role.", aEs: "Dominando INFORMS en Kendall Warehouse, ganando confianza y avanzando a Senior Buyer.", kw: ["INFORMS", "Senior Buyer"] },
+      { cat: "STAR", qEn: "Tell me about a process improvement you led.", qEs: "Qué mejora de proceso implementaste?", aEn: "I pulled scattered intake steps into one simple checklist and tracker, which cut delays and made records much easier to verify.", aEs: "Unifiqué entradas en una lista y registro simple, reduciendo demoras y facilitando revisiones.", kw: ["operations", "SOPs", "Excel"] },
+      { cat: "Ethics", qEn: "What if a coworker asks to favor a friend?", qEs: "Qué haces si piden favorecer a un amigo?", aEn: "I say no right away. Favoritism breaks Conflict of Interest and Ethics standards, so I keep bids strictly fair and report it.", aEs: "Me niego de inmediato; infringe ética y conflicto de intereses, mantengo equidad y reporto.", kw: ["Conflict of Interest", "Ethics"] },
+      { cat: "Variant", qEn: "Summarize your background for this panel.", qEs: "Resume tu perfil para el panel.", aEn: "I am a bilingual MBA graduate who pairs hands-on operations and safety compliance with practical budget control.", aEs: "Soy un profesional bilingüe con MBA que combina operaciones, cumplimiento y control presupuestario.", kw: ["MBA", "compliance", "budgeting"] },
+      { cat: "Variant", qEn: "Why parks and recreation procurement?", qEs: "Por qué compras en parques y recreación?", aEn: "Parks touch everyday family life, so getting fair pricing, dependable vendors, and clean records directly helps the public.", aEs: "Los parques impactan a las familias, así que precios justos, buenos proveedores y orden ayudan directo.", kw: ["compliance", "purchase orders"] },
+      { cat: "Variant", qEn: "What if a shipment fails inspection before dispatch?", qEs: "Si un envío falla inspección antes de salir?", aEn: "I hold the shipment, double-check the exact rule, coordinate fixes with the team, and protect safety without losing sight of timing.", aEs: "Detengo el envío, verifico la norma, coordino ajustes y cuido seguridad y tiempos.", kw: ["compliance", "operations"] },
+      { cat: "Variant", qEn: "How do you control monthly costs in busy shifts?", qEs: "Cómo controlas gastos en turnos altos?", aEn: "Weekly Excel check-ins, matching invoices to purchase orders, and negotiating terms before small variances turn into big gaps.", aEs: "Revisiones semanales en Excel, cruce de facturas con órdenes y negociación preventiva.", kw: ["Excel", "purchase orders", "budgeting"] },
+      { cat: "Variant", qEn: "How do you coach a new hire after a form error?", qEs: "Cómo corriges a un novato en un formulario?", aEn: "I talk through the mistake calmly, show why the rule matters, demonstrate the fix, and keep expectations clear.", aEs: "Reviso el error con calma, explico el porqué de la norma, muestro el ajuste y aclaro expectativas.", kw: ["leadership", "SOPs"] },
+      { cat: "Closing", qEn: "Any questions for our team?", qEs: "Tienes preguntas para el equipo?", aEn: "What core supplies and busiest seasons drive the heaviest workload here at Kendall Warehouse?", aEs: "Cuáles son los suministros principales y las temporadas de mayor carga en Kendall Warehouse?", kw: ["INFORMS"] },
+      { cat: "Closing", qEn: "Do you have any questions for us? The job description mentions hours from 7:00 AM to 3:30 PM. Is that schedule strictly fixed for warehouse operations, or is there any flexibility to start at 8:30 or 9:00 AM?", qEs: "Tienes alguna pregunta para nosotros? La descripción menciona horario de 7:00 AM a 3:30 PM. Es fijo o hay flexibilidad para empezar a las 8:30 o 9:00 AM?", aEn: "I am very excited about this position and ready to give 100%. The only detail is that I take my son to school at 8:00 AM. If we can adjust my schedule to 9:00 AM to 5:30 PM, I can accept right away.", aEs: "Estoy muy emocionado con este puesto y listo para dar el 100%. El único detalle es que llevo a mi hijo a la escuela a las 8:00 AM. Si podemos ajustar mi horario de 9:00 AM a 5:30 PM, puedo aceptar de inmediato.", kw: ["operations"] }
+    ];
+
+    const SPECIAL_QA_DATA = [
+      {
+        cat: "Especial · Perfil",
+        qEn: "Tell me about yourself and why you are interested in this Purchasing Specialist position.",
+        qEs: "Cuéntame sobre ti y por qué te interesa este puesto de Especialista de Compras.",
+        aEn: "Good morning, and thank you for the opportunity. I am a dedicated professional with experience in solving problems, operations, and management. I earned my MBA in the U.S. and a nursing degree as well. Today, I check federal safety rules in air cargo at Miami International Airport. Before that, I worked in daily operations, budgeting, and staff management. With my FEMA, Lean Six Sigma, OSHA 30, and public policy training, I bring to the County strong leadership, teamwork, discipline, and real results.",
+        aEs: "Buenos días, y gracias por la oportunidad. Soy un profesional dedicado con experiencia en resolución de problemas, operaciones y gerencia. Obtuve mi MBA en EE. UU. y también mi título de enfermería. Hoy verifico normas federales de seguridad en carga aérea en el Aeropuerto Internacional de Miami. Antes de eso, trabajé en operaciones diarias, presupuestos y manejo de personal. Con mi formación en FEMA, Lean Six Sigma, OSHA 30 y políticas públicas, aporto al Condado liderazgo sólido, trabajo en equipo, disciplina y resultados reales.",
+        kw: ["MBA", "compliance", "operations"]
+      },
+      {
+        cat: "Especial · Compras",
+        qEn: "Walk me through your experience with purchasing, vendor quotes, and invoices.",
+        qEs: "Explícame tu experiencia con compras, cotizaciones de proveedores y facturas.",
+        aEn: "At May Roga LLC and Ajacky's Cafe, I managed budgets, Purchase Orders, and invoices. For new purchases, I get at least three quotes to ensure a fair price. Once, I found a price mistake between a Purchase Order and a vendor invoice. I checked both documents, called the vendor to get the corrected paperwork, and updated our records. As a result, we paid the exact right amount and kept our files 100% accurate.",
+        aEs: "En May Roga LLC y Ajacky's Cafe, manejé presupuestos, órdenes de compra y facturas. Para compras nuevas, obtengo al menos tres cotizaciones para asegurar un precio justo. Una vez encontré un error de precio entre una orden de compra y una factura del proveedor. Revisé ambos documentos, llamé al proveedor para obtener la documentación corregida y actualicé nuestros registros. Como resultado, pagamos el monto exacto y mantuvimos nuestros archivos 100% precisos.",
+        kw: ["Purchase Orders", "invoices", "three quotes"]
+      },
+      {
+        cat: "Especial · Cumplimiento",
+        qEn: "Tell me about a time you had to follow strict rules under pressure or deal with missing paperwork.",
+        qEs: "Cuéntame sobre una vez que tuviste que seguir normas estrictas bajo presión o lidiar con documentación faltante.",
+        aEn: "Safety and compliance are always first for me. At AGI Air Cargo, a shipment arrived before a strict TSA deadline with missing safety papers. I stayed calm, held the cargo, and called the sender to get the correct documents before releasing it. As a result, we followed every rule and passed with zero audit errors.",
+        aEs: "La seguridad y el cumplimiento siempre van primero para mí. En AGI Air Cargo, un envío llegó antes de una fecha límite estricta de la TSA con papeles de seguridad faltantes. Me mantuve en calma, retuve la carga y llamé al remitente para obtener los documentos correctos antes de liberarla. Como resultado, seguimos cada norma y pasamos con cero errores de revisión.",
+        kw: ["compliance", "TSA rules", "zero audit errors"]
+      },
+      {
+        cat: "Especial · Política",
+        qEn: "What if a park manager demands an urgent purchase today without quotes or proper paperwork?",
+        qEs: "¿Qué haces si un gerente de parque exige una compra urgente hoy sin cotizaciones ni documentación adecuada?",
+        aEn: "First, I listen carefully and check the real urgency. I explain that we cannot skip County policy, so I look for the fastest legal option—like an active County contract or getting three quick quotes. Then, I give the manager a clear timeline and a fast solution to meet the park's needs.",
+        aEs: "Primero, escucho con atención y verifico la urgencia real. Explico que no podemos omitir la política del Condado, así que busco la opción legal más rápida, como un contrato vigente del Condado u obtener tres cotizaciones rápidas. Luego, le doy al gerente un plazo claro y una solución rápida para cubrir las necesidades del parque.",
+        kw: ["County policy", "active County contract", "three quick quotes"]
+      },
+      {
+        cat: "Especial · Cierre",
+        qEn: "Do you have any questions for us?",
+        qEs: "¿Tienes alguna pregunta para nosotros?",
+        aEn: "Yes, thank you. In the job posting, I saw the schedule is 7:00 AM to 3:30 PM, but I drop off my 8-year-old son at school every morning. Is there any flexibility to work from 9:00 AM to 5:30 PM? I am very excited about this position and ready to give 100%.",
+        aEs: "Sí, gracias. En la oferta de trabajo vi que el horario es de 7:00 AM a 3:30 PM, pero yo llevo a mi hijo de 8 años a la escuela todas las mañanas. ¿Hay alguna flexibilidad para trabajar de 9:00 AM a 5:30 PM? Estoy muy emocionado con este puesto y listo para dar el 100%.",
+        kw: []
+      },
+      {
+        cat: "Especial · Precios",
+        qEn: "How do you verify that a vendor's price is fair and reasonable?",
+        qEs: "¿Cómo verificas que el precio de un proveedor es justo y razonable?",
+        aEn: "At May Roga LLC, I always compared three quotes before buying supplies. In this role, I will check active County contracts and past orders first. If there is no contract, I will request at least three competitive quotes to ensure the County gets the best price and quality.",
+        aEs: "En May Roga LLC, siempre comparaba tres cotizaciones antes de comprar suministros. En este puesto, revisaré primero los contratos vigentes del Condado y las órdenes anteriores. Si no hay contrato, solicitaré al menos tres cotizaciones competitivas para asegurar que el Condado obtenga el mejor precio y calidad.",
+        kw: ["three quotes", "County contracts", "past orders"]
+      },
+      {
+        cat: "Especial · Proveedores",
+        qEn: "Tell me about a time you had to deal with a slow or difficult vendor.",
+        qEs: "Cuéntame sobre una vez que tuviste que lidiar con un proveedor lento o difícil.",
+        aEn: "At Ajacky's Cafe, a supplier was late with an important delivery. I stayed calm, called the vendor immediately, and sent an email to keep a written record. I set a firm deadline and took corrective action on their account. As a result, they delivered the next morning and we avoided running out of stock.",
+        aEs: "En Ajacky's Cafe, un proveedor se retrasó con una entrega importante. Me mantuve en calma, llamé al proveedor de inmediato y envié un correo electrónico para mantener un registro por escrito. Fijé una fecha límite firme y tomé acción correctiva en su cuenta. Como resultado, entregaron a la mañana siguiente y evitamos quedarnos sin inventario.",
+        kw: ["written record", "follow up", "corrective action"]
+      },
+      {
+        cat: "Especial · Inventario",
+        qEn: "What experience do you have with warehouse inventory and tracking supplies?",
+        qEs: "¿Qué experiencia tienes con inventario de almacén y seguimiento de suministros?",
+        aEn: "At DecoBike and now in air cargo at AGI, I worked directly with parts inventory and warehouse operations. I use digital tracking logs every day to check stock levels and incoming deliveries. As a result, we prevented delays and kept zero shortages.",
+        aEs: "En DecoBike y ahora en carga aérea en AGI, trabajé directamente con inventario de piezas y operaciones de almacén. Uso registros de seguimiento digital todos los días para verificar los niveles de existencia y las entregas entrantes. Como resultado, prevenimos retrasos y mantuvimos cero faltantes.",
+        kw: ["parts inventory", "digital tracking", "zero shortages"]
+      },
+      {
+        cat: "Especial · Priorización",
+        qEn: "How do you manage multiple urgent purchase requests at the same time?",
+        qEs: "¿Cómo manejas múltiples solicitudes de compra urgentes al mismo tiempo?",
+        aEn: "At May Roga LLC, I managed budgets and multiple projects at once. I use an Excel tracker every morning to organize requests by deadlines and urgency. This prioritization keeps every order moving on time and prevents mistakes.",
+        aEs: "En May Roga LLC, manejé presupuestos y múltiples proyectos a la vez. Uso una hoja de seguimiento en Excel cada mañana para organizar las solicitudes por fechas límite y urgencia. Esta priorización mantiene cada orden avanzando a tiempo y previene errores.",
+        kw: ["Excel tracker", "deadlines", "prioritization"]
+      },
+      {
+        cat: "Especial · Ética",
+        qEn: "What would you do if a coworker asked you to favor a friend's company for a quote?",
+        qEs: "¿Qué harías si un compañero te pidiera favorecer a la empresa de un amigo para una cotización?",
+        aEn: "I would say no immediately. Favoritism violates Miami-Dade County's Conflict of Interest and Ethics rules. Every vendor must go through fair competition, and I would report the request to my supervisor right away.",
+        aEs: "Diría que no de inmediato. El favoritismo viola las normas de Conflicto de Intereses y Ética del Condado de Miami-Dade. Cada proveedor debe pasar por una competencia justa, y yo reportaría la solicitud a mi supervisor de inmediato.",
+        kw: ["Conflict of Interest", "Ethics", "fair competition"]
+      },
+      {
+        cat: "Especial · Fortaleza",
+        qEn: "What is your greatest strength?",
+        qEs: "¿Cuál es tu mayor fortaleza?",
+        aEn: "My greatest strength is attention to detail and discipline. In my air cargo job and management roles, I always double-check documents before deadlines. As a result, I keep zero errors and deliver reliable work every day.",
+        aEs: "Mi mayor fortaleza es la atención al detalle y la disciplina. En mi trabajo de carga aérea y en roles de gerencia, siempre reviso dos veces los documentos antes de las fechas límite. Como resultado, mantengo cero errores y entrego un trabajo confiable todos los días.",
+        kw: ["attention to detail", "zero errors", "discipline"]
+      },
+      {
+        cat: "Especial · Debilidad",
+        qEn: "What is your greatest weakness?",
+        qEs: "¿Cuál es tu mayor debilidad?",
+        aEn: "In the past, I spent too much time double-checking small paperwork details myself. To improve, I started using clear Excel trackers to verify tasks once. Now I work faster and meet every deadline.",
+        aEs: "En el pasado, dedicaba demasiado tiempo a revisar yo mismo pequeños detalles de papeleo. Para mejorar, comencé a usar hojas de seguimiento claras en Excel para verificar las tareas una sola vez. Ahora trabajo más rápido y cumplo cada fecha límite.",
+        kw: ["double-checking", "Excel trackers", "deadlines"]
+      },
+      {
+        cat: "Especial · Valor",
+        qEn: "Why should we hire you over other candidates?",
+        qEs: "¿Por qué deberíamos contratarte a ti sobre otros candidatos?",
+        aEn: "You should hire me because I combine a U.S. MBA, strict compliance experience, and hands-on operations work. I learn new systems fast, follow every rule, and bring real results from day one.",
+        aEs: "Deben contratarme porque combino un MBA en EE. UU., experiencia estricta en cumplimiento y trabajo práctico de operaciones. Aprendo sistemas nuevos rápido, sigo cada norma y aporto resultados reales desde el primer día.",
+        kw: ["MBA", "compliance", "real results"]
+      },
+      {
+        cat: "Especial · Estrés",
+        qEn: "How do you handle stress or a heavy workload?",
+        qEs: "¿Cómo manejas el estrés o una carga de trabajo pesada?",
+        aEn: "When the workload is heavy, I stay calm and never rush. I prioritize tasks by deadline and solve them step by step. In air cargo, I work under strict federal deadlines every day, so pressure keeps me focused.",
+        aEs: "Cuando la carga de trabajo es pesada, mantengo la calma y nunca me apresuro. Priorizo las tareas por fecha límite y las resuelvo paso a paso. En carga aérea, trabajo bajo plazos federales estrictos todos los días, así que la presión me mantiene enfocado.",
+        kw: ["stay calm", "prioritize", "step by step"]
+      },
+      {
+        cat: "Especial · Conflicto",
+        qEn: "Tell me about a disagreement with a coworker or supervisor and how you solved it.",
+        qEs: "Cuéntame sobre un desacuerdo con un compañero o supervisor y cómo lo resolviste.",
+        aEn: "When there is a disagreement, I listen carefully with respect first. Once, a coworker and I had different ideas on how to organize daily tasks. We talked calmly, focused on our common goal to finish on time, and combined our best ideas to get the job done.",
+        aEs: "Cuando hay un desacuerdo, primero escucho con atención y respeto. Una vez, un compañero y yo teníamos ideas diferentes sobre cómo organizar las tareas diarias. Hablamos con calma, nos enfocamos en nuestro objetivo común de terminar a tiempo y combinamos nuestras mejores ideas para hacer el trabajo.",
+        kw: ["listen carefully", "respect", "common goal"]
+      },
+      {
+        cat: "Especial · Comodín salvavidas",
+        qEn: "What if you don't know the answer to a technical question in the interview?",
+        qEs: "¿Qué pasa si no sabes la respuesta a una pregunta técnica en la entrevista? (Respuesta comodín salvavidas: si te preguntan por un programa específico del condado como INFORMS o una regla local que aún no conoces)",
+        aEn: "To be honest, I have not used that exact tool yet, but I learn fast. With my MBA and daily experience with digital systems, I will master it quickly and follow County policy 100%.",
+        aEs: "Para ser honesto, aún no he usado esa herramienta exacta, pero aprendo rápido. Con mi MBA y mi experiencia diaria con sistemas digitales, la dominariré rápido y seguiré la política del Condado al 100%.",
+        kw: ["honest", "learn fast", "County policy"]
+      },
+      {
+        cat: "Especial · Conexión laboral",
+        qEn: "Your work history is in air cargo, food service, and small business—not government purchasing. How does your background prepare you for this role?",
+        qEs: "Tu historial laboral es en carga aérea, servicio de alimentos y pequeña empresa, no en compras gubernamentales. ¿Cómo te prepara tu experiencia para este puesto?",
+        aEn: "Every job I had built the exact transferable skills needed here. At DecoBike, I learned parts inventory and quality checks. At May Roga LLC and Ajacky's Cafe, I managed budgets, vendor quotes, and cost control on invoices. Today at AGI Air Cargo, I enforce strict federal compliance every day. Combined with my U.S. MBA, I bring real purchasing, auditing, and budget skills ready for day one.",
+        aEs: "Cada trabajo que tuve construyó exactamente las habilidades transferibles que se necesitan aquí. En DecoBike, aprendí inventario de piezas y controles de calidad. En May Roga LLC y Ajacky's Cafe, manejé presupuestos, cotizaciones de proveedores y control de costos en facturas. Hoy en AGI Air Cargo, aplico cumplimiento federal estricto todos los días. Combinado con mi MBA en EE. UU., aporto habilidades reales de compras, revisión y presupuesto listas desde el primer día.",
+        kw: ["transferable skills", "compliance", "cost control"]
+      }
+    ];
+
+    const FLUENCY_QA_DATA = [
+      // Bloque 1: Para arrancar y ganar tiempo con elegancia (5 frases)
+      { cat: "Bloque 1 · Arrancar", qEn: "Opener 1 — Elegant Start", qEs: "Esa es una muy buena pregunta.", aEn: "That is a very good question.", aEs: "Esa es una muy buena pregunta.", kw: [] },
+      { cat: "Bloque 1 · Arrancar", qEn: "Opener 2 — Engaged", qEs: "Me alegra que me pregunte eso.", aEn: "I am glad you asked that.", aEs: "Me alegra que me pregunte eso.", kw: [] },
+      { cat: "Bloque 1 · Arrancar", qEn: "Opener 3 — Real Example", qEs: "Permítame compartir un ejemplo real de mi trabajo.", aEn: "Let me share a real example from my work.", aEs: "Permítame compartir un ejemplo real de mi trabajo.", kw: [] },
+      { cat: "Bloque 1 · Arrancar", qEn: "Opener 4 — Organization", qEs: "En mi experiencia, la mejor manera es mantenerse organizado.", aEn: "In my experience, the best way is to stay organized.", aEs: "En mi experiencia, la mejor manera es mantenerse organizado.", kw: [] },
+      { cat: "Bloque 1 · Arrancar", qEn: "Opener 5 — Background", qEs: "Basado en mi experiencia en operaciones y gerencia...", aEn: "Based on my background in operations and management.", aEs: "Basado en mi experiencia en operaciones y gerencia...", kw: ["operations"] },
+
+      // Bloque 2: Para mostrar tu ética de trabajo y actitud (6 frases)
+      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 6 — Rules & Accuracy", qEs: "Para mí, las reglas y la exactitud siempre van primero.", aEn: "For me, rules and accuracy always come first.", aEs: "Para mí, las reglas y la exactitud siempre van primero.", kw: [] },
+      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 7 — Ownership", qEs: "Asumo total responsabilidad por mi trabajo.", aEn: "I take full responsibility for my work.", aEs: "Asumo total responsabilidad por mi trabajo.", kw: [] },
+      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 8 — Verification", qEs: "No adivino; siempre verifico los datos.", aEn: "I do not guess; I always verify the facts.", aEs: "No adivino; siempre verifico los datos.", kw: [] },
+      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 9 — Calmness", qEs: "Mantengo la calma bajo presión y me enfoco en soluciones.", aEn: "I stay calm under pressure and focus on solutions.", aEs: "Mantengo la calma bajo presión y me enfoco en soluciones.", kw: ["stay calm"] },
+      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 10 — Respect", qEs: "Trato a cada compañero y proveedor con respeto.", aEn: "I treat every coworker and vendor with respect.", aEs: "Trato a cada compañero y proveedor con respeto.", kw: ["respect"] },
+      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 11 — Adaptability", qEs: "Aprendo sistemas nuevos rápido y me adapto con facilidad.", aEn: "I learn new systems fast and adapt easily.", aEs: "Aprendo sistemas nuevos rápido y me adapto con facilidad.", kw: ["learn fast"] },
+
+      // Bloque 3: Para explicar cómo trabajas y resuelves problemas (7 frases)
+      { cat: "Bloque 3 · Resolución", qEn: "Process 12 — Listen First", qEs: "Primero, escucho con atención para entender el problema.", aEn: "First, I listen carefully to understand the problem.", aEs: "Primero, escucho con atención para entender el problema.", kw: ["listen carefully"] },
+      { cat: "Bloque 3 · Resolución", qEn: "Process 13 — Check Details", qEs: "Luego, reviso los papeles y verifico todos los detalles.", aEn: "Next, I check the paperwork and review all details.", aEs: "Luego, reviso los papeles y verifico todos los detalles.", kw: [] },
+      { cat: "Bloque 3 · Resolución", qEn: "Process 14 — Written Record", qEs: "Siempre mantengo un registro escrito claro de todo.", aEn: "I always keep a clear written record of everything.", aEs: "Siempre mantengo un registro escrito claro de todo.", kw: ["written record"] },
+      { cat: "Bloque 3 · Resolución", qEn: "Process 15 — Excel Trackers", qEs: "Uso hojas de seguimiento en Excel para adelantarme a los plazos.", aEn: "I use Excel trackers to stay ahead of deadlines.", aEs: "Uso hojas de seguimiento en Excel para adelantarme a los plazos.", kw: ["Excel trackers", "deadlines"] },
+      { cat: "Bloque 3 · Resolución", qEn: "Process 16 — Immediate Fix", qEs: "Cuando veo un error, lo corrijo de inmediato.", aEn: "When I see an error, I fix it right away.", aEs: "Cuando veo un error, lo corrijo de inmediato.", kw: [] },
+      { cat: "Bloque 3 · Resolución", qEn: "Process 17 — Ask Before Acting", qEs: "Si no estoy seguro de una regla, pregunto antes de actuar.", aEn: "If I am not sure about a rule, I ask before acting.", aEs: "Si no estoy seguro de una regla, pregunto antes de actuar.", kw: [] },
+      { cat: "Bloque 3 · Resolución", qEn: "Process 18 — Clear Communication", qEs: "La comunicación clara evita la mayoría de los errores.", aEn: "Clear communication prevents most mistakes.", aEs: "La comunicación clara evita la mayoría de los errores.", kw: [] },
+
+      // Bloque 4: Para cerrar tus respuestas con resultados medibles (6 frases)
+      { cat: "Bloque 4 · Resultados", qEn: "Closing 19 — Zero Errors", qEs: "Como resultado, terminamos a tiempo y con cero errores.", aEn: "As a result, we finished on time with zero errors.", aEs: "Como resultado, terminamos a tiempo y con cero errores.", kw: ["zero errors"] },
+      { cat: "Bloque 4 · Resultados", qEn: "Closing 20 — Cost Savings", qEs: "Eso ahorró dinero a la empresa y evitó retrasos.", aEn: "That saved the company money and avoided delays.", aEs: "Eso ahorró dinero a la empresa y evitó retrasos.", kw: [] },
+      { cat: "Bloque 4 · Resultados", qEn: "Closing 21 — Full Compliance", qEs: "Pasamos cada inspección con 100% de cumplimiento.", aEn: "We passed every inspection with 100% compliance.", aEs: "Pasamos cada inspección con 100% de cumplimiento.", kw: ["compliance"] },
+      { cat: "Bloque 4 · Resultados", qEn: "Closing 22 — Client Satisfaction", qEs: "El problema se resolvió y el cliente quedó satisfecho.", aEn: "The problem was solved, and the client was happy.", aEs: "El problema se resolvió y el cliente quedó satisfecho.", kw: [] },
+      { cat: "Bloque 4 · Resultados", qEn: "Closing 23 — Double-Check", qEs: "Esa experiencia me enseñó a verificar siempre dos veces.", aEn: "That experience taught me to always double-check.", aEs: "Esa experiencia me enseñó a verificar siempre dos veces.", kw: [] },
+      { cat: "Bloque 4 · Resultados", qEn: "Closing 24 — Discipline", qEs: "Traeré esa misma disciplina a este puesto.", aEn: "I will bring that same discipline to this role.", aEs: "Traeré esa misma disciplina a este puesto.", kw: ["discipline"] },
+
+      // Bloque 5: Frases salvavidas para momentos difíciles (6 frases)
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 25 — Repeat", qEs: "¿Podría repetir la pregunta, por favor?", aEn: "Could you please repeat the question?", aEs: "¿Podría repetir la pregunta, por favor?", kw: [] },
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 26 — Clarify", qEs: "Solo para asegurarme de que entiendo, ¿me pregunta sobre...?", aEn: "Just to be sure I understand, are you asking about that?", aEs: "Solo para asegurarme de que entiendo, ¿me pregunta sobre...?", kw: [] },
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 27 — Honesty", qEs: "Para ser honesto, aún no he usado ese programa exacto.", aEn: "To be honest, I have not used that exact software yet.", aEs: "Para ser honesto, aún no he usado ese programa exacto.", kw: ["honest"] },
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 28 — Fast Learner", qEs: "Sin embargo, uso herramientas similares todos los días y aprendo rápido.", aEn: "However, I use similar tools every day and learn fast.", aEs: "Sin embargo, uso herramientas similares todos los días y aprendo rápido.", kw: ["learn fast"] },
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 29 — Fair Point", qEs: "Ese es un buen punto. Permítame explicarle cómo lo manejo.", aEn: "That is a fair point. Let me explain how I handle it.", aEs: "Ese es un buen punto. Permítame explicarle cómo lo manejo.", kw: [] },
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 30 — Gratitude", qEs: "Gracias por su tiempo y consideración hoy.", aEn: "Thank you for your time and consideration today.", aEs: "Gracias por su tiempo y consideración hoy.", kw: [] }
+    ];
+
+    // mode: "general" | "special" | "fluency"
+    let mode = "general";
+    let generalIndex = 0;
+    let specialIndex = 0;
+    let fluencyIndex = 0;
+    let index = 0;
+    let uiLang = "es";
+    let hideSpanishText = false;
+    let hideDuties = false;
+    let autoContinuous = false;
+    let voiceMuted = false;
+    let appShutDown = false;
+    let wakeLock = null;
+    let maleVoices = [];
+    let naturalFemaleVoice = null;
+
+    // Estado de Modo Lectura (oración por oración, subida limpia y desvanecimiento)
+    let readerActive = false;
+    let readerPaused = false;
+    let readerVoiceOn = true;
+    let readerHideEsBelow = false;
+    let readerVoiceRate = 0.85;
+    let readerPaceFactor = 1.0;
+    let readerSteps = [];
+    let readerStepIdx = 0;
+    let readerToken = 0;
+    let readerTimer = null;
+    let readerExitTimer = null;
+
+    function activeData() {
+      if (mode === "special") return SPECIAL_QA_DATA;
+      if (mode === "fluency") return FLUENCY_QA_DATA;
+      return GENERAL_QA_DATA;
+    }
+
+    const els = {
+      uiTitle: document.getElementById("uiTitle"),
+      specialModeBtn: document.getElementById("specialModeBtn"),
+      fluencyModeBtn: document.getElementById("fluencyModeBtn"),
+      jumpSelect: document.getElementById("jumpSelect"),
+      startFirstBtn: document.getElementById("startFirstBtn"),
+      toggleLangBtn: document.getElementById("toggleLangBtn"),
+      toggleEsTextBtn: document.getElementById("toggleEsTextBtn"),
+      jobDutiesTitle: document.getElementById("jobDutiesTitle"),
+      jobDutiesText: document.getElementById("jobDutiesText"),
+      toggleDutiesBtn: document.getElementById("toggleDutiesBtn"),
+      autoPlayBtn: document.getElementById("autoPlayBtn"),
+      readingModeBtn: document.getElementById("readingModeBtn"),
+      playCurrentBtn: document.getElementById("playCurrentBtn"),
+      muteVoiceBtn: document.getElementById("muteVoiceBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      stopBtn: document.getElementById("stopBtn"),
+      progressLabel: document.getElementById("progressLabel"),
+      mainStage: document.getElementById("mainStage"),
+      categoryBadge: document.getElementById("categoryBadge"),
+      castLabel: document.getElementById("castLabel"),
+      questionEn: document.getElementById("questionEn"),
+      answerEn: document.getElementById("answerEn"),
+      translationBox: document.getElementById("translationBox"),
+      micBtn: document.getElementById("micBtn"),
+      clearMicBtn: document.getElementById("clearMicBtn"),
+      scoreLabel: document.getElementById("scoreLabel"),
+      transcriptBox: document.getElementById("transcriptBox"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      readerOverlay: document.getElementById("readerOverlay"),
+      readerCard: document.getElementById("readerCard"),
+      readerMeta: document.getElementById("readerMeta"),
+      readerSentenceEn: document.getElementById("readerSentenceEn"),
+      readerSentenceEs: document.getElementById("readerSentenceEs"),
+      readerToggleVoiceBtn: document.getElementById("readerToggleVoiceBtn"),
+      readerPauseScrollBtn: document.getElementById("readerPauseScrollBtn"),
+      readerHideEsBtn: document.getElementById("readerHideEsBtn"),
+      closeReaderBtn: document.getElementById("closeReaderBtn")
+    };
+
+    function populateJumpSelect() {
+      const data = activeData();
+      els.jumpSelect.innerHTML = "";
+      for (let i = 0; i < data.length; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        if (mode === "special") opt.textContent = `Especial ${i + 1}`;
+        else if (mode === "fluency") opt.textContent = `Frase ${i + 1}`;
+        else opt.textContent = `Q${i + 1}`;
+        els.jumpSelect.appendChild(opt);
+      }
+    }
+
+    function sanitizeSpeech(text) {
+      return text.replace(/[\/()]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function splitSentences(text) {
+      const parts = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+      return parts ? parts.map(s => s.trim()).filter(Boolean) : [text];
+    }
+
+    function highlightKeywords(text, keywords) {
+      let html = text;
+      keywords.forEach(kw => {
+        const def = GLOSSARY[kw] || kw;
+        const safe = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`\\b(${safe})\\b`, "i");
+        html = html.replace(re, `<span class="kw" tabindex="0" data-def="${def}">$1</span>`);
+      });
+      return html;
+    }
+
+    function loadVoices() {
+      const all = speechSynthesis.getVoices();
+      const usVoices = all.filter(v => /en[-_](US)/i.test(v.lang));
+      const pool = usVoices.length ? usVoices : all.filter(v => /^en/i.test(v.lang));
+
+      const maleHints = /guy|davis|christopher|eric|roger|steffan|andrew|brian|alex|daniel|fred|male/i;
+      const naturalFemaleHints = /aria.*natural|jenny.*natural|ava.*natural|cora.*natural|neural|online.*natural/i;
+
+      maleVoices = pool.filter(v => maleHints.test(v.name));
+      if (!maleVoices.length && pool.length) maleVoices = [pool[0]];
+
+      const candidateFemale = pool.find(v => naturalFemaleHints.test(v.name) && !maleVoices.includes(v));
+      naturalFemaleVoice = candidateFemale || null;
+    }
+
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !wakeLock) {
+          wakeLock = await navigator.wakeLock.request("screen");
+        }
+      } catch (_) {}
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+        }
+      } catch (_) {}
+    }
+
+    function pickVoiceForSegment(isQuestion, idxOverride) {
+      const useIdx = typeof idxOverride === "number" ? idxOverride : index;
+      const m1 = maleVoices[useIdx % maleVoices.length] || null;
+      const m2 = maleVoices[(useIdx + 1) % maleVoices.length] || m1;
+
+      if (isQuestion && naturalFemaleVoice) {
+        return { voice: naturalFemaleVoice, label: `Female (${naturalFemaleVoice.name})`, pitch: 1.0 };
+      }
+      const chosen = isQuestion ? m2 : m1;
+      return {
+        voice: chosen,
+        label: chosen ? `Male (${chosen.name})` : "Male (Default)",
+        pitch: isQuestion ? 0.96 : 0.92
+      };
+    }
+
+    function speakSegment(text, isQuestion, onDone, idxOverride, rateOverride, token) {
+      if (appShutDown) return;
+      if (token !== undefined && token !== readerToken) return;
+
+      const cleanText = sanitizeSpeech(text);
+      const rate = rateOverride || 0.85;
+
+      if (voiceMuted || (readerActive && !readerVoiceOn)) {
+        const ms = Math.max(1400, (cleanText.length * 76) / rate * readerPaceFactor);
+        readerTimer = setTimeout(() => {
+          if (token === undefined || token === readerToken) {
+            if (onDone) onDone();
+          }
+        }, ms);
+        return;
+      }
+
+      const picked = pickVoiceForSegment(isQuestion, idxOverride);
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      utter.volume = 1.0;
+      utter.pitch = picked.pitch;
+      if (picked.voice) utter.voice = picked.voice;
+
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(readerTimer);
+        if (token !== undefined && token !== readerToken) return;
+        if (onDone) onDone();
+      };
+
+      const safetyMs = Math.max(2500, (cleanText.length * 115) / rate) + 1500;
+      readerTimer = setTimeout(finish, safetyMs);
+
+      utter.onend = finish;
+      utter.onerror = finish;
+      speechSynthesis.speak(utter);
+    }
+
+    function speakQuestionAndAnswer(item, onComplete) {
+      if (appShutDown) return;
+      speechSynthesis.cancel();
+      const qLabel = pickVoiceForSegment(true).label;
+      const aLabel = pickVoiceForSegment(false).label;
+
+      if (mode === "fluency") {
+        els.castLabel.textContent = voiceMuted ? "Voice: MUTED" : `Phrase Voice: ${aLabel}`;
+        speakSegment(item.aEn, false, () => {
+          if (onComplete) onComplete();
+        });
+        return;
+      }
+
+      els.castLabel.textContent = voiceMuted
+        ? "Voice: MUTED"
+        : `Q: ${qLabel} → A: ${aLabel}`;
+
+      speakSegment(item.qEn, true, () => {
+        if (appShutDown) return;
+        setTimeout(() => {
+          if (appShutDown) return;
+          speakSegment(item.aEn, false, () => {
+            if (onComplete) onComplete();
+          });
+        }, 550);
+      });
+    }
+
+    function render() {
+      const data = activeData();
+      if (index >= data.length) index = 0;
+      const item = data[index];
+
+      const isSpecial = mode === "special";
+      const isFluency = mode === "fluency";
+
+      els.jumpSelect.value = String(index);
+      els.specialModeBtn.classList.toggle("active", isSpecial);
+      els.fluencyModeBtn.classList.toggle("active", isFluency);
+
+      els.specialModeBtn.textContent = isSpecial
+        ? (uiLang === "es" ? "Volver a General (1–26)" : "Back to General (1–26)")
+        : (uiLang === "es" ? "Entrenamiento Especial (1–17)" : "Special Training (1–17)");
+
+      els.fluencyModeBtn.textContent = isFluency
+        ? (uiLang === "es" ? "Volver a General (1–26)" : "Back to General (1–26)")
+        : (uiLang === "es" ? "Kit de Fluidez (1–30)" : "Fluency Kit (1–30)");
+
+      if (isSpecial) {
+        els.uiTitle.textContent = uiLang === "es" ? "Entrenamiento Especial (1–17) — PROS" : "Special Training (1–17) — PROS";
+        els.progressLabel.textContent = uiLang === "es" ? `Especial ${index + 1} / ${data.length}` : `Special ${index + 1} / ${data.length}`;
+      } else if (isFluency) {
+        els.uiTitle.textContent = uiLang === "es" ? "Kit de Fluidez (1–30) — Frases Cortas" : "Fluency Kit (1–30) — Short Phrases";
+        els.progressLabel.textContent = uiLang === "es" ? `Frase ${index + 1} / ${data.length}` : `Phrase ${index + 1} / ${data.length}`;
+      } else {
+        els.uiTitle.textContent = "PROS Purchasing Specialist (ID 102190) — Trainer (1–26)";
+        els.progressLabel.textContent = uiLang === "es" ? `Pregunta ${index + 1} / ${data.length}` : `Question ${index + 1} / ${data.length}`;
+      }
+
+      els.progressLabel.classList.toggle("is-special", isSpecial);
+      els.progressLabel.classList.toggle("is-fluency", isFluency);
+      els.mainStage.classList.toggle("is-special", isSpecial);
+      els.mainStage.classList.toggle("is-fluency", isFluency);
+      els.categoryBadge.classList.toggle("is-special", isSpecial);
+      els.categoryBadge.classList.toggle("is-fluency", isFluency);
+
+      els.categoryBadge.textContent = item.cat;
+      els.questionEn.textContent = `${index + 1}. ${item.qEn}`;
+      els.answerEn.innerHTML = highlightKeywords(item.aEn, item.kw);
+      els.translationBox.textContent = isFluency ? item.qEs : `${item.qEs} — ${item.aEs}`;
+      els.translationBox.classList.toggle("hidden", hideSpanishText);
+
+      els.jobDutiesTitle.textContent = uiLang === "es"
+        ? "Funciones principales del puesto (Kendall Warehouse — PROS)"
+        : "Core Job Duties (Kendall Warehouse — PROS)";
+      els.jobDutiesText.textContent = JOB_DUTIES[uiLang];
+      els.jobDutiesText.classList.toggle("hidden", hideDuties);
+      els.toggleDutiesBtn.textContent = hideDuties
+        ? (uiLang === "es" ? "Mostrar tareas" : "Show duties")
+        : (uiLang === "es" ? "Ocultar tareas" : "Hide duties");
+
+      els.toggleEsTextBtn.textContent = hideSpanishText
+        ? (uiLang === "es" ? "Ocultar español: SÍ" : "Hide Spanish: YES")
+        : (uiLang === "es" ? "Ocultar español: NO" : "Hide Spanish: NO");
+      els.muteVoiceBtn.classList.toggle("active", voiceMuted);
+      els.muteVoiceBtn.textContent = voiceMuted
+        ? (uiLang === "es" ? "Voz callada (Activar)" : "Voice Muted (Unmute)")
+        : (uiLang === "es" ? "Callar voz" : "Mute Voice");
+    }
+
+    function runContinuousLoop() {
+      if (!autoContinuous || appShutDown) return;
+      const data = activeData();
+      render();
+      speakQuestionAndAnswer(data[index], () => {
+        if (!autoContinuous || appShutDown) return;
+        index = (index + 1) % data.length;
+        render();
+        setTimeout(runContinuousLoop, 650);
+      });
+    }
+
+    function switchMode(targetMode) {
+      autoContinuous = false;
+      els.autoPlayBtn.classList.remove("active");
+      readerToken++;
+      clearTimeout(readerTimer);
+      clearTimeout(readerExitTimer);
+      speechSynthesis.cancel();
+
+      if (mode === "general") generalIndex = index;
+      else if (mode === "special") specialIndex = index;
+      else if (mode === "fluency") fluencyIndex = index;
+
+      mode = (mode === targetMode) ? "general" : targetMode;
+
+      if (mode === "general") index = generalIndex;
+      else if (mode === "special") index = specialIndex;
+      else if (mode === "fluency") index = fluencyIndex;
+
+      populateJumpSelect();
+      render();
+      if (readerActive) {
+        readerSteps = buildReaderSteps(index);
+        readerStepIdx = 0;
+        if (!readerPaused) runReaderStep();
+      }
+    }
+
+    els.specialModeBtn.addEventListener("click", () => switchMode("special"));
+    els.fluencyModeBtn.addEventListener("click", () => switchMode("fluency"));
+
+    // --- Modo Lectura: oración por oración, sin temblor ---
+    function buildReaderSteps(startQIndex) {
+      const data = activeData();
+      const prefix = mode === "special" ? "SP" : (mode === "fluency" ? "FL" : "Q");
+      const steps = [];
+      for (let i = startQIndex; i < data.length; i++) {
+        const qa = data[i];
+        if (mode !== "fluency") {
+          steps.push({
+            qIndex: i,
+            isQuestion: true,
+            speakable: true,
+            meta: `${prefix}${i + 1} / ${data.length} · Question`,
+            textEn: qa.qEn,
+            textEs: readerHideEsBelow ? "" : qa.qEs
+          });
+        }
+        const ansSentences = splitSentences(qa.aEn);
+        const esSentences = splitSentences(qa.aEs);
+        ansSentences.forEach((s, sIdx) => {
+          steps.push({
+            qIndex: i,
+            isQuestion: false,
+            speakable: true,
+            meta: `${prefix}${i + 1} / ${data.length} · ${mode === "fluency" ? "Phrase" : `Answer (${sIdx + 1}/${ansSentences.length})`}`,
+            textEn: s,
+            textEs: readerHideEsBelow ? "" : (esSentences[sIdx] || qa.aEs)
+          });
+        });
+      }
+      return steps;
+    }
+
+    function showSentenceCard(step) {
+      clearTimeout(readerExitTimer);
+      els.readerCard.classList.remove("is-active", "is-exiting");
+      void els.readerCard.offsetWidth;
+
+      els.readerMeta.textContent = step.meta;
+      els.readerMeta.classList.toggle("is-question", step.isQuestion);
+      els.readerSentenceEn.textContent = step.textEn;
+      els.readerSentenceEs.textContent = step.textEs;
+      els.readerSentenceEs.classList.toggle("hidden", !step.textEs);
+
+      requestAnimationFrame(() => {
+        els.readerCard.classList.add("is-active");
+      });
+    }
+
+    function runReaderStep() {
+      if (!readerActive || readerPaused || appShutDown) return;
+      if (readerStepIdx >= readerSteps.length) {
+        closeReadingMode();
+        return;
+      }
+
+      const token = ++readerToken;
+      clearTimeout(readerTimer);
+      speechSynthesis.cancel();
+
+      const step = readerSteps[readerStepIdx];
+      index = step.qIndex;
+      render();
+      showSentenceCard(step);
+
+      const effectiveRate = readerVoiceRate / readerPaceFactor;
+      speakSegment(
+        step.textEn,
+        step.isQuestion,
+        () => {
+          if (!readerActive || readerPaused || appShutDown || token !== readerToken) return;
+          els.readerCard.classList.remove("is-active");
+          els.readerCard.classList.add("is-exiting");
+
+          readerExitTimer = setTimeout(() => {
+            if (!readerActive || readerPaused || appShutDown || token !== readerToken) return;
+            readerStepIdx++;
+            runReaderStep();
+          }, 420);
+        },
+        step.qIndex,
+        Math.min(1.25, Math.max(0.65, effectiveRate)),
+        token
+      );
+    }
+
+    async function openReadingMode() {
+      appShutDown = false;
+      autoContinuous = false;
+      els.autoPlayBtn.classList.remove("active");
+      speechSynthesis.cancel();
+      clearTimeout(readerTimer);
+      clearTimeout(readerExitTimer);
+      readerToken++;
+
+      readerSteps = buildReaderSteps(index);
+      readerStepIdx = 0;
+      readerActive = true;
+      readerPaused = false;
+      readerVoiceOn = !voiceMuted;
+
+      els.readerOverlay.classList.remove("hidden");
+      els.readerToggleVoiceBtn.classList.toggle("active", readerVoiceOn);
+      els.readerToggleVoiceBtn.textContent = readerVoiceOn ? "Voz: ON" : "Voz: OFF";
+      els.readerPauseScrollBtn.textContent = "Pausar";
+
+      await requestWakeLock();
+      runReaderStep();
+    }
+
+    function closeReadingMode() {
+      readerActive = false;
+      readerPaused = false;
+      readerToken++;
+      clearTimeout(readerTimer);
+      clearTimeout(readerExitTimer);
+      speechSynthesis.cancel();
+      els.readerOverlay.classList.add("hidden");
+      render();
+    }
+
+    document.querySelectorAll("[data-voice-rate]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        readerVoiceRate = Number(btn.dataset.voiceRate);
+        document.querySelectorAll("[data-voice-rate]").forEach(b => b.classList.toggle("active", b === btn));
+        if (readerActive && !readerPaused) runReaderStep();
+      });
+    });
+
+    document.querySelectorAll("[data-pace-factor]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        readerPaceFactor = Number(btn.dataset.paceFactor);
+        document.querySelectorAll("[data-pace-factor]").forEach(b => b.classList.toggle("active", b === btn));
+        if (readerActive && !readerPaused) runReaderStep();
+      });
+    });
+
+    els.readerHideEsBtn.addEventListener("click", () => {
+      readerHideEsBelow = !readerHideEsBelow;
+      els.readerHideEsBtn.classList.toggle("active", readerHideEsBelow);
+      els.readerHideEsBtn.textContent = readerHideEsBelow ? "Ocultar ES debajo: SÍ" : "Ocultar ES debajo: NO";
+      const currentQ = readerSteps[readerStepIdx] ? readerSteps[readerStepIdx].qIndex : index;
+      readerSteps = buildReaderSteps(currentQ);
+      readerStepIdx = 0;
+      if (readerActive && !readerPaused) runReaderStep();
+    });
+
+    els.readingModeBtn.addEventListener("click", openReadingMode);
+    els.closeReaderBtn.addEventListener("click", closeReadingMode);
+
+    els.readerPauseScrollBtn.addEventListener("click", () => {
+      readerPaused = !readerPaused;
+      els.readerPauseScrollBtn.textContent = readerPaused ? "Reanudar" : "Pausar";
+      if (readerPaused) {
+        readerToken++;
+        clearTimeout(readerTimer);
+        clearTimeout(readerExitTimer);
+        speechSynthesis.cancel();
+      } else {
+        runReaderStep();
+      }
+    });
+
+    els.readerToggleVoiceBtn.addEventListener("click", () => {
+      readerVoiceOn = !readerVoiceOn;
+      els.readerToggleVoiceBtn.classList.toggle("active", readerVoiceOn);
+      els.readerToggleVoiceBtn.textContent = readerVoiceOn ? "Voz: ON" : "Voz: OFF";
+      if (!readerVoiceOn) {
+        readerToken++;
+        clearTimeout(readerTimer);
+        speechSynthesis.cancel();
+      } else if (!readerPaused) {
+        runReaderStep();
+      }
+    });
+
+    els.toggleDutiesBtn.addEventListener("click", () => {
+      hideDuties = !hideDuties;
+      render();
+    });
+
+    els.muteVoiceBtn.addEventListener("click", () => {
+      voiceMuted = !voiceMuted;
+      if (voiceMuted) {
+        readerToken++;
+        clearTimeout(readerTimer);
+        speechSynthesis.cancel();
+      }
+      render();
+      if (!voiceMuted && !appShutDown && !readerActive) {
+        const data = activeData();
+        speakQuestionAndAnswer(data[index], autoContinuous ? () => {
+          if (!autoContinuous || appShutDown) return;
+          index = (index + 1) % data.length;
+          render();
+          setTimeout(runContinuousLoop, 650);
+        } : null);
+      }
+    });
+
+    els.jumpSelect.addEventListener("change", () => {
+      appShutDown = false;
+      index = Number(els.jumpSelect.value);
+      render();
+      speakQuestionAndAnswer(activeData()[index]);
+    });
+
+    els.startFirstBtn.addEventListener("click", () => {
+      appShutDown = false;
+      index = 0;
+      render();
+      speakQuestionAndAnswer(activeData()[index]);
+    });
+
+    els.autoPlayBtn.addEventListener("click", async () => {
+      appShutDown = false;
+      autoContinuous = true;
+      els.autoPlayBtn.classList.add("active");
+      await requestWakeLock();
+      runContinuousLoop();
+    });
+
+    els.playCurrentBtn.addEventListener("click", () => {
+      appShutDown = false;
+      render();
+      speakQuestionAndAnswer(activeData()[index]);
+    });
+
+    els.nextBtn.addEventListener("click", () => {
+      appShutDown = false;
+      const data = activeData();
+      index = (index + 1) % data.length;
+      render();
+      speakQuestionAndAnswer(data[index]);
+    });
+
+    els.prevBtn.addEventListener("click", () => {
+      appShutDown = false;
+      const data = activeData();
+      index = (index - 1 + data.length) % data.length;
+      render();
+      speakQuestionAndAnswer(data[index]);
+    });
+
+    els.stopBtn.addEventListener("click", async () => {
+      autoContinuous = false;
+      appShutDown = true;
+      closeReadingMode();
+      els.autoPlayBtn.classList.remove("active");
+      speechSynthesis.cancel();
+      await releaseWakeLock();
+    });
+
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState === "visible" && autoContinuous && !appShutDown && !readerActive) {
+        await requestWakeLock();
+        if (!speechSynthesis.speaking && !voiceMuted) runContinuousLoop();
+      }
+    });
+
+    els.toggleLangBtn.addEventListener("click", () => {
+      uiLang = uiLang === "es" ? "en" : "es";
+      render();
+    });
+
+    els.toggleEsTextBtn.addEventListener("click", () => {
+      hideSpanishText = !hideSpanishText;
+      els.toggleEsTextBtn.classList.toggle("active", !hideSpanishText);
+      render();
+    });
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    els.micBtn.addEventListener("click", () => {
+      if (!SpeechRec) {
+        els.feedbackBox.textContent = "Usa Chrome o Edge para evaluación por micrófono.";
+        return;
+      }
+      speechSynthesis.cancel();
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        els.transcriptBox.textContent = spoken;
+        evaluateSpeech(spoken);
+      };
+      rec.onerror = () => {
+        els.feedbackBox.textContent = "No se pudo capturar el micrófono.";
+      };
+      rec.start();
+    });
+
+    els.clearMicBtn.addEventListener("click", () => {
+      els.transcriptBox.textContent = "...";
+      els.scoreLabel.textContent = "Calificación: --";
+      els.feedbackBox.textContent = "";
+    });
+
+    function evaluateSpeech(spoken) {
+      const item = activeData()[index];
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+      const target = new Set(norm(item.aEn));
+      const words = norm(spoken);
+
+      const hits = words.filter(w => target.has(w)).length;
+      const score = Math.min(100, Math.round((hits / Math.max(words.length, 10)) * 120));
+
+      const counts = {};
+      words.forEach(w => { if (w.length > 4) counts[w] = (counts[w] || 0) + 1; });
+      const repeats = Object.entries(counts).filter(([, c]) => c >= 3).map(([w]) => w);
+      const missingKw = item.kw.filter(k => !spoken.toLowerCase().includes(k.toLowerCase()));
+
+      els.scoreLabel.textContent = `Calificación: ${score}/100`;
+      const notes = [];
+      if (missingKw.length) notes.push(`Faltan palabras clave: ${missingKw.join(", ")}`);
+      if (repeats.length) notes.push(`Evita repetir: ${repeats.join(", ")}`);
+      if (!notes.length) notes.push("Buena fluidez, vocabulario alineado y sin repeticiones.");
+      els.feedbackBox.textContent = notes.join(" · ");
+    }
+
+    populateJumpSelect();
+    speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+    render();
+  </script>
+</body>
+</html>
