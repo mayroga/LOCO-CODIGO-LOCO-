@@ -1016,13 +1016,13 @@ const FLUENCY_QA_DATA = [
 
       els.fluencyModeBtn.textContent = isFluency
         ? (uiLang === "es" ? "Volver a General (1–26)" : "Back to General (1–26)")
-        : (uiLang === "es" ? "Kit de Fluidez (1–30)" : "Fluency Kit (1–30)");
+        : (uiLang === "es" ? "Kit de Fluidez (1–43)" : "Fluency Kit (1–43)");
 
       if (isSpecial) {
         els.uiTitle.textContent = uiLang === "es" ? "Entrenamiento Especial (1–17) — PROS" : "Special Training (1–17) — PROS";
         els.progressLabel.textContent = uiLang === "es" ? `Especial ${index + 1} / ${data.length}` : `Special ${index + 1} / ${data.length}`;
       } else if (isFluency) {
-        els.uiTitle.textContent = uiLang === "es" ? "Kit de Fluidez (1–30) — Frases Cortas" : "Fluency Kit (1–30) — Short Phrases";
+        els.uiTitle.textContent = uiLang === "es" ? "Kit de Fluidez (1–43) — Frases Cortas" : "Fluency Kit (1–43) — Short Phrases";
         els.progressLabel.textContent = uiLang === "es" ? `Frase ${index + 1} / ${data.length}` : `Phrase ${index + 1} / ${data.length}`;
       } else {
         els.uiTitle.textContent = "PROS Purchasing Specialist (ID 102190) — Trainer (1–26)";
