@@ -713,16 +713,16 @@
       }
     ];
 
-    const FLUENCY_QA_DATA = [
+const FLUENCY_QA_DATA = [
       // Bloque 1: Para arrancar y ganar tiempo con elegancia (5 frases)
       { cat: "Bloque 1 · Arrancar", qEn: "Opener 1 — Elegant Start", qEs: "Esa es una muy buena pregunta.", aEn: "That is a very good question.", aEs: "Esa es una muy buena pregunta.", kw: [] },
       { cat: "Bloque 1 · Arrancar", qEn: "Opener 2 — Engaged", qEs: "Me alegra que me pregunte eso.", aEn: "I am glad you asked that.", aEs: "Me alegra que me pregunte eso.", kw: [] },
       { cat: "Bloque 1 · Arrancar", qEn: "Opener 3 — Real Example", qEs: "Permítame compartir un ejemplo real de mi trabajo.", aEn: "Let me share a real example from my work.", aEs: "Permítame compartir un ejemplo real de mi trabajo.", kw: [] },
       { cat: "Bloque 1 · Arrancar", qEn: "Opener 4 — Organization", qEs: "En mi experiencia, la mejor manera es mantenerse organizado.", aEn: "In my experience, the best way is to stay organized.", aEs: "En mi experiencia, la mejor manera es mantenerse organizado.", kw: [] },
-      { cat: "Bloque 1 · Arrancar", qEn: "Opener 5 — Background", qEs: "Basado en mi experiencia en operaciones y gerencia...", aEn: "Based on my background in operations and management. I can add immediate value to this position.", aEs: "Basado en mi experiencia en operaciones y gerencia. Puedo aportar valor inmediato a este puesto.", kw: ["operations"] },
+      { cat: "Bloque 1 · Arrancar", qEn: "Opener 5 — Background", qEs: "Basado en mi experiencia en operaciones y gerencia...", aEn: "Based on my background in operations and management, I can add immediate value to this position.", aEs: "Basado en mi experiencia en operaciones y gerencia, puedo aportar valor inmediato a este puesto.", kw: ["operations"] },
 
       // Bloque 2: Para mostrar tu ética de trabajo y actitud (6 frases)
-      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 6 — Rules & Accuracy", qEs: "Para mí, las reglas y la exactitud siempre van primero.", aEn: "For me, rules and accuracy always come first.", aEs: "Para mí, las reglas y la exactitud siempre van primero.", kw: [] },
+      { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 6 — Top Priority", qEs: "La exactitud es mi máxima prioridad.", aEn: "Accuracy is my top priority.", aEs: "La exactitud es mi máxima prioridad.", kw: ["accuracy"] },
       { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 7 — Ownership", qEs: "Asumo total responsabilidad por mi trabajo.", aEn: "I take full responsibility for my work.", aEs: "Asumo total responsabilidad por mi trabajo.", kw: [] },
       { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 8 — Verification", qEs: "No adivino; siempre verifico los datos.", aEn: "I do not guess; I always verify the facts.", aEs: "No adivino; siempre verifico los datos.", kw: [] },
       { cat: "Bloque 2 · Ética y actitud", qEn: "Attitude 9 — Calmness", qEs: "Mantengo la calma bajo presión y me enfoco en soluciones.", aEn: "I stay calm under pressure and focus on solutions.", aEs: "Mantengo la calma bajo presión y me enfoco en soluciones.", kw: ["stay calm"] },
@@ -748,11 +748,26 @@
 
       // Bloque 5: Frases salvavidas para momentos difíciles (6 frases)
       { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 25 — Repeat", qEs: "¿Podría repetir la pregunta, por favor?", aEn: "Could you please repeat the question?", aEs: "¿Podría repetir la pregunta, por favor?", kw: [] },
-      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 26 — Clarify", qEs: "Solo para asegurarme de que entiendo, ¿me pregunta sobre...?", aEn: "Just to be sure I understand, are you asking about that?", aEs: "Solo para asegurarme de que entiendo, ¿me pregunta sobre...?", kw: [] },
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 26 — Clarify", qEs: "Solo para asegurarme de que entiendo, ¿podría darme un ejemplo rápido?", aEn: "Just to be sure I understand, could you give me a quick example?", aEs: "Solo para asegurarme de que entiendo, ¿podría darme un ejemplo rápido?", kw: [] },
       { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 27 — Honesty", qEs: "Para ser honesto, aún no he usado ese programa exacto.", aEn: "To be honest, I have not used that exact software yet.", aEs: "Para ser honesto, aún no he usado ese programa exacto.", kw: ["honest"] },
       { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 28 — Fast Learner", qEs: "Sin embargo, uso herramientas similares todos los días y aprendo rápido.", aEn: "However, I use similar tools every day and learn fast.", aEs: "Sin embargo, uso herramientas similares todos los días y aprendo rápido.", kw: ["learn fast"] },
       { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 29 — Fair Point", qEs: "Ese es un buen punto. Permítame explicarle cómo lo manejo.", aEn: "That is a fair point. Let me explain how I handle it.", aEs: "Ese es un buen punto. Permítame explicarle cómo lo manejo.", kw: [] },
-      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 30 — Gratitude", qEs: "Gracias por su tiempo y consideración hoy.", aEn: "Thank you for your time and consideration today.", aEs: "Gracias por su tiempo y consideración hoy.", kw: [] }
+      { cat: "Bloque 5 · Salvavidas", qEn: "Lifeline 30 — Gratitude", qEs: "Gracias por su tiempo y consideración hoy.", aEn: "Thank you for your time and consideration today.", aEs: "Gracias por su tiempo y consideración hoy.", kw: [] },
+
+      // Bloque 6: Seguridad, Compras y Cierre Maestro (13 frases)
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 31 — Safety First", qEs: "La seguridad y el cumplimiento siempre van primero.", aEn: "Safety and compliance always come first.", aEs: "La seguridad y el cumplimiento siempre van primero.", kw: ["safety", "compliance"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 32 — Comparing Quotes", qEs: "Siempre comparo cotizaciones para proteger el presupuesto.", aEn: "I always compare quotes to protect the budget.", aEs: "Siempre comparo cotizaciones para proteger el presupuesto.", kw: ["quotes", "budget"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 33 — Inventory Accuracy", qEs: "Me aseguro de que el inventario físico coincida con el sistema.", aEn: "I make sure physical inventory matches the system.", aEs: "Me aseguro de que el inventario físico coincida con el sistema.", kw: ["inventory"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 34 — Documentation", qEs: "Verifico las órdenes de compra, recibos y facturas antes de aprobar.", aEn: "I verify purchase orders, receipts, and invoices before approval.", aEs: "Verifico las órdenes de compra, recibos y facturas antes de aprobar.", kw: ["purchase orders"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 35 — Vendor Follow-up", qEs: "Hago seguimiento a los proveedores para evitar entregas tardías.", aEn: "I follow up with vendors to prevent late deliveries.", aEs: "Hago seguimiento a los proveedores para evitar entregas tardías.", kw: ["vendors"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 36 — Prioritizing Urgent Orders", qEs: "Primero priorizo los pedidos urgentes y críticos.", aEn: "I prioritize urgent and critical orders first.", aEs: "Primero priorizo los pedidos urgentes y críticos.", kw: ["prioritize"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 37 — Teamwork", qEs: "Siempre apoyo a mi equipo para lograr el objetivo juntos.", aEn: "I always support my team to reach the goal together.", aEs: "Siempre apoyo a mi equipo para lograr el objetivo juntos.", kw: ["teamwork"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 38 — Problem Prevention", qEs: "Reviso los detalles temprano para evitar problemas mayores después.", aEn: "I check details early to avoid bigger problems later.", aEs: "Reviso los detalles temprano para evitar problemas mayores después.", kw: [] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 39 — Efficiency", qEs: "Siempre busco formas simples de mejorar la eficiencia.", aEn: "I always look for simple ways to improve efficiency.", aEs: "Siempre busco formas simples de mejorar la eficiencia.", kw: ["efficiency"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 40 — Reliability", qEs: "Soy puntual, confiable y estoy listo para contribuir desde el primer día.", aEn: "I am punctual, reliable, and ready to contribute from day one.", aEs: "Soy puntual, confiable y estoy listo para contribuir desde el primer día.", kw: ["reliable"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 41 — Bridge Phrase", qEs: "Además de eso, también llevo el control de cada fecha límite.", aEn: "In addition to that, I also keep track of every deadline.", aEs: "Además de eso, también llevo el control de cada fecha límite.", kw: ["deadlines"] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 42 — Service Goal", qEs: "Mi objetivo es hacer que el trabajo de todos sea más fácil y rápido.", aEn: "My goal is to make everyone’s job easier and faster.", aEs: "Mi objetivo es hacer que el trabajo de todos sea más fácil y rápido.", kw: [] },
+      { cat: "Bloque 6 · Seguridad y Compras", qEn: "Ops 43 — Confident Close", qEs: "Por eso estoy muy seguro de que puedo hacer bien este trabajo.", aEn: "That is why I am very confident I can do this job well.", aEs: "Por eso estoy muy seguro de que puedo hacer bien este trabajo.", kw: ["confident"] }
     ];
 
     // mode: "general" | "special" | "fluency"
